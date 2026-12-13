@@ -3,12 +3,12 @@
 # SynthStroke SPM Toolbox
 ### Automated Stroke Lesion Segmentation for SPM12
 
-[![Paper](https://img.shields.io/badge/Paper-MELBA%202025-blue?style=for-the-badge&logo=arxiv)](http://dx.doi.org/10.59275/j.melba.2025-f3g6)
+[![DOI](https://img.shields.io/badge/MELBA%202025-10.59275%2Fj.melba.2025--f3g6-blue?style=for-the-badge)](https://doi.org/10.59275/j.melba.2025-f3g6)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Implementation-orange?style=for-the-badge&logo=github)](https://github.com/liamchalcroft/SynthStroke)
 [![MATLAB](https://img.shields.io/badge/MATLAB-R2024a+-green?style=for-the-badge&logo=mathworks)](https://www.mathworks.com/products/matlab.html)
 [![License](https://img.shields.io/badge/License-MIT-red?style=for-the-badge)](LICENSE)
 
-*SPM12 toolbox implementation of "[Synthetic Data for Robust Stroke Segmentation](http://dx.doi.org/10.59275/j.melba.2025-f3g6)" published in Machine Learning for Biomedical Imaging (MELBA) 2025.*
+*SPM12 toolbox implementation of "[Synthetic Data for Robust Stroke Segmentation](https://doi.org/10.59275/j.melba.2025-f3g6)" published in Machine Learning for Biomedical Imaging (MELBA) 2025.*
 
 </div>
 
@@ -26,7 +26,9 @@ This SPM12 toolbox provides automated stroke lesion segmentation for brain MRI a
 - Automatic 1mm isotropic resampling with restoration to original resolution
 - Morphological hole filling and configurable probability thresholds
 
-**Paper**: Chalcroft, L., Pappas, I., Price, C. J., & Ashburner, J. (2025). [Synthetic Data for Robust Stroke Segmentation](http://dx.doi.org/10.59275/j.melba.2025-f3g6). *Machine Learning for Biomedical Imaging*, 3, 317–346.
+The network weights ship with the toolbox in `data/unet.mat`, so no separate download is needed. The PyTorch models from the paper are available on the [Hugging Face Hub](https://huggingface.co/collections/liamchalcroft/synthstroke) and can be used through the [SynthStroke repository](https://github.com/liamchalcroft/SynthStroke).
+
+**Paper**: Chalcroft, L., Pappas, I., Price, C. J., & Ashburner, J. (2025). [Synthetic Data for Robust Stroke Segmentation](https://doi.org/10.59275/j.melba.2025-f3g6). *Machine Learning for Biomedical Imaging*, 2025, 317–346.
 
 *Note: This tool is currently in early development. Please report any issues on GitHub to help improve the tool's reliability.*
 
@@ -57,6 +59,7 @@ This SPM12 toolbox provides automated stroke lesion segmentation for brain MRI a
    ```bash
    mv SynthStrokeSPM /path/to/spm12/toolbox/
    ```
+   The folder must be named exactly `SynthStrokeSPM`, because the toolbox looks for its model at `spm12/toolbox/SynthStrokeSPM/data/unet.mat`. If you downloaded a ZIP from GitHub, rename `SynthStrokeSPM-main` to `SynthStrokeSPM`.
 
 4. **Restart SPM12** or refresh the toolbox menu
 
@@ -78,7 +81,7 @@ The toolbox requires no compilation and works entirely within MATLAB.
 2. **Configure options:**
    - **Use TTA**: Enable for improved accuracy (slower processing)
    - **Fill Holes**: Remove small gaps in lesion masks
-   - **Lesion Threshold**: Adjust sensitivity (default: 0.5)
+   - **Lesion Threshold**: Adjust sensitivity (default: 0.167)
    - **Output Directory**: Specify save location (optional)
 3. **Run batch processing**
 
@@ -92,9 +95,10 @@ The toolbox requires no compilation and works entirely within MATLAB.
 
 The toolbox generates the following files:
 
-- `c1*` - Background tissue posterior probability map
-- `c2*` - Stroke lesion posterior probability map  
-- `lesion_*` - Binary lesion mask (thresholded with optional hole filling)
+- `<prefix>Posterior_SynthStroke_<name>_class1.nii` to `..._class5.nii` - Posterior probability maps for the five non-background output channels. `class5` is the stroke lesion probability.
+- `<prefix>Lesion_SynthStroke_<name>.nii` - Binary lesion mask (the `class5` map thresholded at the Lesion Threshold, with optional hole filling)
+
+`<name>` is the input file name without its extension and `<prefix>` is the optional Prefix setting.
 
 ---
 
@@ -113,18 +117,16 @@ If you use this work in your research, please cite:
 
 ```bibtex
 @article{Chalcroft2025,
-  title = {Synthetic Data for Robust Stroke Segmentation},
-  volume = {3},
-  ISSN = {2766-905X},
-  url = {http://dx.doi.org/10.59275/j.melba.2025-f3g6},
-  DOI = {10.59275/j.melba.2025-f3g6},
-  number = {August 2025},
-  journal = {Machine Learning for Biomedical Imaging},
-  publisher = {Machine Learning for Biomedical Imaging},
-  author = {Chalcroft, Liam and Pappas, Ioannis and Price, Cathy J. and Ashburner, John},
-  year = {2025},
-  month = aug,
-  pages = {317–346}
+  title     = {Synthetic Data for Robust Stroke Segmentation},
+  author    = {Chalcroft, Liam and Pappas, Ioannis and Price, Cathy J. and Ashburner, John},
+  journal   = {Machine Learning for Biomedical Imaging},
+  volume    = {2025},
+  pages     = {317--346},
+  year      = {2025},
+  month     = aug,
+  issn      = {2766-905X},
+  doi       = {10.59275/j.melba.2025-f3g6},
+  url       = {https://melba-journal.org/2025:014}
 }
 ```
 
